@@ -1,0 +1,268 @@
+{
+  "sample": {
+    "N": 479,
+    "raw_rows": 798,
+    "male": 312,
+    "female": 167,
+    "male_pct": 65.1,
+    "age_mean": 21.4,
+    "age_sd": 6.3,
+    "age_median": 19.0,
+    "age_min": 17,
+    "age_max": 55,
+    "age_n": 472
+  },
+  "prevalence": {
+    "corruption_justified": {
+      "n": 192,
+      "N": 479,
+      "pct": 40.1,
+      "ci": [
+        35.8,
+        44.5
+      ]
+    }
+  },
+  "definitions": {
+    "bribery": {
+      "n": 386,
+      "N": 479,
+      "pct": 80.6,
+      "ci": [
+        76.8,
+        83.9
+      ]
+    },
+    "abuse_of_power": {
+      "n": 358,
+      "N": 479,
+      "pct": 74.7,
+      "ci": [
+        70.7,
+        78.4
+      ]
+    },
+    "nepotism": {
+      "n": 294,
+      "N": 479,
+      "pct": 61.4,
+      "ci": [
+        56.9,
+        65.6
+      ]
+    },
+    "extortion": {
+      "n": 268,
+      "N": 479,
+      "pct": 55.9,
+      "ci": [
+        51.5,
+        60.3
+      ]
+    },
+    "gift_giving": {
+      "n": 66,
+      "N": 479,
+      "pct": 13.8,
+      "ci": [
+        11.0,
+        17.2
+      ]
+    }
+  },
+  "breadth": {
+    "mean": 2.86,
+    "sd": 1.25
+  },
+  "bivariate": {
+    "gender_x_justified": {
+      "chi2": 1.13,
+      "df": 1,
+      "p": 0.2872,
+      "v": 0.049
+    },
+    "age_x_justified": {
+      "t": -2.14,
+      "df": 466.9,
+      "p": 0.0326,
+      "d": -0.19,
+      "m1": 20.72,
+      "sd1": 5.08,
+      "m2": 21.9,
+      "sd2": 6.96,
+      "n1": 190,
+      "n2": 282
+    },
+    "gender_x_discrimination": {
+      "chi2": 3.81,
+      "df": 1,
+      "p": 0.051,
+      "v": 0.089
+    },
+    "age_x_discrimination": {
+      "t": -3.91,
+      "df": 128.8,
+      "p": 0.0001,
+      "d": -0.27,
+      "m1": 19.85,
+      "sd1": 1.76,
+      "m2": 21.55,
+      "sd2": 6.5,
+      "n1": 34,
+      "n2": 438
+    }
+  },
+  "lca_fit": [
+    {
+      "Classes": 2,
+      "LL": -1580.3394,
+      "Parameters": 13,
+      "AIC": 3186.6788,
+      "BIC": 3240.9109,
+      "Entropy": 0.7106,
+      "SmallestClass": 0.3674,
+      "Converged": true
+    },
+    {
+      "Classes": 3,
+      "LL": -1560.0192,
+      "Parameters": 20,
+      "AIC": 3160.0384,
+      "BIC": 3243.4724,
+      "Entropy": 0.6106,
+      "SmallestClass": 0.1962,
+      "Converged": true
+    },
+    {
+      "Classes": 4,
+      "LL": -1546.1516,
+      "Parameters": 27,
+      "AIC": 3146.3032,
+      "BIC": 3258.9392,
+      "Entropy": 0.6985,
+      "SmallestClass": 0.1065,
+      "Converged": true
+    },
+    {
+      "Classes": 5,
+      "LL": -1539.9053,
+      "Parameters": 34,
+      "AIC": 3147.8105,
+      "BIC": 3289.6483,
+      "Entropy": 0.7196,
+      "SmallestClass": 0.0647,
+      "Converged": false
+    }
+  ],
+  "lca_recommended": {
+    "classes": 2,
+    "reason": "Lowest BIC with entropy > 0.6"
+  },
+  "lca_profiles": {
+    "corruption_definition_bribery": {
+      "Narrow": 0.6967,
+      "Broad": 0.999
+    },
+    "corruption_definition_abuse_of_power": {
+      "Narrow": 0.6134,
+      "Broad": 0.9848
+    },
+    "corruption_definition_nepotism": {
+      "Narrow": 0.3964,
+      "Broad": 0.999
+    },
+    "corruption_definition_extortion": {
+      "Narrow": 0.3773,
+      "Broad": 0.8824
+    },
+    "corruption_definition_gift_giving": {
+      "Narrow": 0.0649,
+      "Broad": 0.2669
+    },
+    "corruption_justified": {
+      "Narrow": 0.4829,
+      "Broad": 0.2554
+    }
+  },
+  "lca_classes": {
+    "entropy": 0.711,
+    "n_classes": 2,
+    "narrow_n": 303,
+    "broad_n": 176,
+    "narrow_pct": 63.3,
+    "broad_pct": 36.7,
+    "best_bic": 3240.9,
+    "best_aic": 3186.7,
+    "best_ll": -1580.3,
+    "n_params": 13
+  },
+  "class_demographics": {
+    "gender_x_class": {
+      "chi2": 0.18,
+      "df": 1,
+      "p": 0.6706,
+      "v": 0.019
+    },
+    "age_x_class": {
+      "t": 0.32,
+      "df": 390.3,
+      "p": 0.751,
+      "d": 0.03,
+      "m1": 21.49,
+      "sd1": 6.49,
+      "m2": 21.31,
+      "sd2": 5.96,
+      "n1": 297,
+      "n2": 175
+    },
+    "breadth_narrow": 2.06,
+    "breadth_broad": 4.24
+  },
+  "robustness_anticorruption": {
+    "n": 479,
+    "by_class": {
+      "0": {
+        "1": 0.7,
+        "2": 0.145,
+        "3": 0.155
+      },
+      "1": {
+        "1": 0.807,
+        "2": 0.108,
+        "3": 0.085
+      }
+    },
+    "justified_by_stance": {
+      "1": {
+        "n": 354,
+        "justify_pct": 29.4
+      },
+      "2": {
+        "n": 63,
+        "justify_pct": 66.7
+      },
+      "3": {
+        "n": 62,
+        "justify_pct": 74.2
+      }
+    },
+    "stance_x_class": {
+      "chi2": 7.11,
+      "df": 2,
+      "p": 0.0286,
+      "v": 0.122
+    }
+  },
+  "network_input": {
+    "path": "aisap/outputs/network_input.csv",
+    "n": 479,
+    "items": [
+      "Bribery",
+      "Abuse of power",
+      "Nepotism",
+      "Extortion",
+      "Gift giving",
+      "Justifies corruption"
+    ]
+  }
+}

@@ -1,0 +1,446 @@
+# AISAP Variable Codebook
+# Ukrainian Higher Education Survey on Discrimination, Harassment, and Corruption
+# Data collection: February 2025
+
+metadata:
+  survey_name: "Урегулювання конфліктних ситуацій"
+  english_name: "Conflict Resolution Survey"
+  language: "uk"
+  collection_date: "2025-02"
+  sample_size: 479
+  institution: "Ukrainian University"
+
+variables:
+  # Column 0: Timestamp
+  timestamp:
+    column_index: 0
+    original_name: "Отметка времени"
+    english_name: "timestamp"
+    type: "datetime"
+    format: "%Y-%m-%d %H:%M:%S"
+
+  # Column 1: Discrimination experienced
+  discrimination_experienced:
+    column_index: 1
+    original_name: "Чи відчували Ви утиски від будь-якого учасника освітнього процесу впродовж навчання в Університеті?"
+    english_name: "discrimination_experienced"
+    type: "binary"
+    values:
+      "Так": 1
+      "Ні": 0
+    prevalence: 0.073  # 35/479
+
+  # Column 2: Discrimination type (conditional, multiple response)
+  discrimination_type:
+    column_index: 2
+    original_name: "Якщо Ви відчували утиски впродовж навчання в Університеті, то за якими  ознаками?"
+    english_name: "discrimination_type"
+    type: "multiple_response"
+    delimiter: ", "
+    conditional_on: "discrimination_experienced"
+    categories:
+      - original: "Стать"
+        english: "gender"
+        code: 1
+      - original: "Вік"
+        english: "age"
+        code: 2
+      - original: "Політичні, релігійні та інші переконання"
+        english: "beliefs"
+        code: 3
+      - original: "Стан здоров'я"
+        english: "health"
+        code: 4
+      - original: "Майновий стан"
+        english: "economic"
+        code: 5
+      - original: "Місце проживання"
+        english: "residence"
+        code: 6
+      - original: "Інші ознаки"
+        english: "other"
+        code: 99
+
+  # Column 3: Discrimination form (conditional)
+  discrimination_form:
+    column_index: 3
+    original_name: "Якщо  утиск мав місце, то яких форм він набував?"
+    english_name: "discrimination_form"
+    type: "multiple_response"
+    delimiter: ", "
+    conditional_on: "discrimination_experienced"
+    categories:
+      - original: "Словесних образ, коментарів або натяків, спрямованих на приниження гідності людини"
+        english: "verbal_abuse"
+        code: 1
+      - original: "Ігнорування, ізоляції"
+        english: "isolation"
+        code: 2
+      - original: "Образливих сексистських, гомофобних, антисемітських тощо жартів, анекдотів"
+        english: "offensive_jokes"
+        code: 3
+
+  # Column 4: Sexual harassment
+  sexual_harassment:
+    column_index: 4
+    original_name: "Чи зустрічалися Ви в межах Університету із сексуальними домаганнями від будь-якого учасника освітнього процесу?"
+    english_name: "sexual_harassment"
+    type: "binary"
+    values:
+      "Так": 1
+      "Ні": 0
+    prevalence: 0.017  # 8/479 - RARE EVENT
+
+  # Column 5: Mediator consulted (conditional)
+  mediator_consulted:
+    column_index: 5
+    original_name: "Якщо мали місце утиски (дискримінація) або сексуальні домагання, чи зверталися Ви до посередників (медіаторів) для створення взаємодії і комунікації, аналізу та розв'язання  конфліктної ситуації?"
+    english_name: "mediator_consulted"
+    type: "binary"
+    values:
+      "Так": 1
+      "Ні": 0
+    conditional_on: ["discrimination_experienced", "sexual_harassment"]
+
+  # Column 6: Help source expected
+  help_source:
+    column_index: 6
+    original_name: "Від кого Ви б очікували на допомогу при вирішенні конфліктної ситуації?"
+    english_name: "help_source"
+    type: "categorical"
+    categories:
+      - original: "Старости групи, однолітків, одногрупників"
+        english: "peers"
+        code: 1
+      - original: "Куратора групи"
+        english: "curator"
+        code: 2
+      - original: "Батьків чи рідних"
+        english: "family"
+        code: 3
+      - original: "Декана факультету"
+        english: "dean"
+        code: 4
+      - original: "Проректора"
+        english: "vice_rector"
+        code: 5
+      - original: "Представників студентського самоврядування"
+        english: "student_government"
+        code: 6
+      - original: "Викладачів, яким Ви довіряєте"
+        english: "trusted_faculty"
+        code: 7
+      - original: "Правоохоронних органів"
+        english: "law_enforcement"
+        code: 8
+      - original: "Намагався б розв'язати конфлікт без сторонньої допомоги, самостійно"
+        english: "self_resolution"
+        code: 9
+      - original: "Завідувача кафедри"
+        english: "department_head"
+        code: 10
+      - original: "Ректора Університету"
+        english: "rector"
+        code: 11
+
+  # Column 7: Help received (conditional)
+  help_received:
+    column_index: 7
+    original_name: "Якщо Ви зверталися зі скаргами щодо порушення Ваших прав, чи була надана  допомога?"
+    english_name: "help_received"
+    type: "binary"
+    values:
+      "Так": 1
+      "Ні": 0
+
+  # Column 8: Support definition
+  support_type:
+    column_index: 8
+    original_name: "Що, на Вашу думку, є підтримкою під час виникнення конфліктних ситуацій із сексуальних домагань, дискримінації та корупції?"
+    english_name: "support_type"
+    type: "categorical"
+    categories:
+      - original: "Юридична обізнаність"
+        english: "legal_awareness"
+        code: 1
+      - original: "Згуртованість студентів"
+        english: "student_solidarity"
+        code: 2
+      - original: "Підтримка батьків"
+        english: "parental_support"
+        code: 3
+      - original: "Підтримка викладачів та інших працівників"
+        english: "faculty_support"
+        code: 4
+      - original: "Підтримка інших осіб та інституцій"
+        english: "other_support"
+        code: 5
+
+  # Column 9: Prevention measures
+  prevention_measures:
+    column_index: 9
+    original_name: "Які заходи, на Вашу думку, сприятимуть запобіганню та розв'язанню конфліктних ситуацій:"
+    english_name: "prevention_measures"
+    type: "categorical"
+    categories:
+      - original: "Групові тренінги"
+        english: "group_training"
+        code: 1
+      - original: "Звернення до правоохоронних органів"
+        english: "law_enforcement"
+        code: 2
+      - original: "Звернення за допомогою до психолога"
+        english: "psychological_help"
+        code: 3
+      - original: "Втручання третіх (незацікавлених) осіб"
+        english: "third_party"
+        code: 4
+
+  # Column 10: Corruption definition (multiple response)
+  corruption_definition:
+    column_index: 10
+    original_name: "Які дії, на Вашу думку, є корупційними? (можливо обрати декілька варіантів відповідей)"
+    english_name: "corruption_definition"
+    type: "multiple_response"
+    delimiter: ", "
+    categories:
+      - original: "Хабарництво"
+        english: "bribery"
+        code: 1
+        prevalence: 0.806
+      - original: "Зловживання службовим становищем в особистих цілях"
+        english: "abuse_of_power"
+        code: 2
+        prevalence: 0.747
+      - original: "Здирництво (вимагання певних дій, бездіяльність)"
+        english: "extortion"
+        code: 3
+        prevalence: 0.559
+      - original: "Кумівство та фаворитизм"
+        english: "nepotism"
+        code: 4
+        prevalence: 0.614
+      - original: "Дарування подарунків"
+        english: "gift_giving"
+        code: 5
+        prevalence: 0.138
+
+  # Column 11: Corruption justified
+  corruption_justified:
+    column_index: 11
+    original_name: "Чи вважаєте Ви, що іноді корупція є виправданою?"
+    english_name: "corruption_justified"
+    type: "binary"
+    values:
+      "Корупція не виправдовує жодних обставин": 0
+      "У певних випадках  корупція є засобом, що виправдовує мету": 1
+    prevalence: 0.401  # 192/479
+
+  # Column 12: Corruption association
+  corruption_association:
+    column_index: 12
+    original_name: " Із чим у Вас асоціюється поняття корупції у закладах вищої освіти: "
+    english_name: "corruption_association"
+    type: "categorical"
+    categories:
+      - original: "Підготовка некваліфікованих фахівців"
+        english: "unqualified_graduates"
+        code: 1
+      - original: "Швидкий та відносно простий спосіб вирішення проблем"
+        english: "quick_solution"
+        code: 2
+      - original: "Прояв нахабства викладачів"
+        english: "faculty_impudence"
+        code: 3
+      - original: "Корупція – невід'ємна частина освітнього процесу"
+        english: "integral_part"
+        code: 4
+      - original: "Традиційна форма (ритуал) подяки"
+        english: "gratitude_ritual"
+        code: 5
+      - original: "Спосіб підвищення добробуту викладачів (зокрема, представників деканату, ректорату та інших управлінських щаблів вищої освіти)"
+        english: "faculty_welfare"
+        code: 6
+
+  # Column 13: Corruption timing
+  corruption_timing:
+    column_index: 13
+    original_name: "Якщо у Вас був особистий досвід або Вам відомі прояви корупції в Університеті, вкажіть період, упродовж якого це сталося."
+    english_name: "corruption_timing"
+    type: "ordinal"
+    categories:
+      - original: "Вірогідність проявів корупції в Університеті майже неможлива."
+        english: "almost_impossible"
+        code: 0
+      - original: "Прояв корупції, про який мені відомо, відбувся тільки один раз протягом останніх трьох років."
+        english: "once_3years"
+        code: 1
+      - original: "Мені відомий випадок прояву корупції, який стався протягом поточного року."
+        english: "current_year"
+        code: 2
+
+  # Column 14: Corruption context (multiple response)
+  corruption_context:
+    column_index: 14
+    original_name: "Якщо у Вас був особистий досвід або Вам відомі прояви корупції в Університеті, то найбільш вони поширені: (можливо обрати декілька відповідей)"
+    english_name: "corruption_context"
+    type: "multiple_response"
+    delimiter: ", "
+    categories:
+      - original: "Під час екзаменаційної сесії, дострокового складання сесії"
+        english: "exams"
+        code: 1
+      - original: "При вступі до Університету"
+        english: "admission"
+        code: 2
+      - original: "При ймовірності відрахування з Університету"
+        english: "expulsion_risk"
+        code: 3
+      - original: "При вирішенні питань, не пов'язаних із навчанням"
+        english: "non_academic"
+        code: 4
+      - original: "При переведенні на інший факультет чи форму здобуття освіти"
+        english: "transfer"
+        code: 5
+
+  # Column 15: Corruption initiator
+  corruption_initiator:
+    column_index: 15
+    original_name: "Якщо у Вас був особистий досвід або Вам відомі прояви корупції в Університеті, від кого, на Вашу думку, частіше надходила ініціатива участі в корупційній схемі?"
+    english_name: "corruption_initiator"
+    type: "categorical"
+    categories:
+      - original: "Самого здобувача чи його рідних"
+        english: "student_family"
+        code: 1
+      - original: "Викладача"
+        english: "faculty"
+        code: 2
+      - original: "Інших працівників Університету"
+        english: "other_staff"
+        code: 3
+
+  # Column 16: Corruption perpetrator
+  corruption_perpetrator:
+    column_index: 16
+    original_name: "Хто, на Вашу думку, є суб'єктом правопорушення в корупційній схемі?"
+    english_name: "corruption_perpetrator"
+    type: "categorical"
+    categories:
+      - original: "Порушником є той, хто пропонує неправомірну вигоду"
+        english: "offerer"
+        code: 1
+      - original: "Закон порушує той, хто отримує неправомірну вигоду"
+        english: "receiver"
+        code: 2
+      - original: "Правопорушниками є всі учасники корупційної схеми"
+        english: "all_parties"
+        code: 3
+      - original: "Ніхто з названих вище не порушує закон"
+        english: "no_one"
+        code: 4
+
+  # Column 17: Anti-corruption law attitude
+  anticorruption_attitude:
+    column_index: 17
+    original_name: "Ваше ставлення до Закону України «Про запобігання корупції»:"
+    english_name: "anticorruption_attitude"
+    type: "ordinal"
+    categories:
+      - original: "Я категорично проти корупції"
+        english: "strongly_against"
+        code: 1
+        stance: "anti"
+      - original: "Належне виконання вимог цього закону залежить від конкретної ситуації, за останні 3 роки існували відомі мені випадки порушень антикорупційного законодавства в Університеті"
+        english: "situational_violations"
+        code: 2
+        stance: "ambivalent"
+      - original: "Вважаю, що в умовах сьогодення майже неможливо неухильно виконувати вимоги цього закону, протягом останнього року існували відомі мені випадки порушень антикорупційного законодавства в Університеті"
+        english: "impossible_comply"
+        code: 3
+        stance: "permissive"
+
+  # Column 18: Grading bias probability
+  grading_bias:
+    column_index: 18
+    original_name: "На Вашу думку, яка ймовірність виникнення випадку необ'єктивного оцінювання викладачами особисто Ваших знань під час поточного та семестрового контролю?"
+    english_name: "grading_bias"
+    type: "ordinal"
+    categories:
+      - original: "Низька"
+        english: "low"
+        code: 1
+      - original: "Середня"
+        english: "medium"
+        code: 2
+      - original: "Висока"
+        english: "high"
+        code: 3
+
+  # Column 19: Gender
+  gender:
+    column_index: 19
+    original_name: "Ваша стать:"
+    english_name: "gender"
+    type: "categorical"
+    categories:
+      - original: "Жіноча"
+        english: "female"
+        code: 0
+      - original: "Чоловіча"
+        english: "male"
+        code: 1
+
+  # Column 20: Age
+  age:
+    column_index: 20
+    original_name: "Ваш вік:"
+    english_name: "age"
+    type: "continuous"
+    range: [17, 55]
+    outlier_bounds: [16, 65]
+
+# Derived variables to create during preprocessing
+derived_variables:
+  age_group:
+    source: "age"
+    type: "categorical"
+    bins: [0, 20, 25, 35, 100]
+    labels: ["17-20", "21-25", "26-35", "36+"]
+
+  corruption_definition_breadth:
+    source: "corruption_definition"
+    type: "continuous"
+    calculation: "count of selected items"
+    range: [0, 5]
+
+  any_negative_experience:
+    sources: ["discrimination_experienced", "sexual_harassment"]
+    type: "binary"
+    calculation: "max(sources)"
+
+  experience_typology:
+    sources: ["discrimination_experienced", "sexual_harassment"]
+    type: "categorical"
+    categories:
+      - name: "no_experience"
+        condition: "both == 0"
+      - name: "discrimination_only"
+        condition: "discrimination == 1 and harassment == 0"
+      - name: "harassment_only"
+        condition: "discrimination == 0 and harassment == 1"
+      - name: "multiple_victimization"
+        condition: "both == 1"
+
+  help_seeking_formality:
+    source: "help_source"
+    type: "categorical"
+    categories:
+      - name: "informal"
+        codes: [1, 3]  # peers, family
+      - name: "formal_internal"
+        codes: [2, 4, 5, 6, 7, 10, 11]  # curator, dean, vice_rector, etc.
+      - name: "formal_external"
+        codes: [8]  # law enforcement
+      - name: "autonomous"
+        codes: [9]  # self_resolution

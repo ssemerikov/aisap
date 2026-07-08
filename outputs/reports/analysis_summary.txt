@@ -1,0 +1,33 @@
+AISAP Analysis Summary Report
+==================================================
+Generated: 2025-12-29 18:15:01
+
+DATA INGESTION
+------------------------------
+Valid responses: 479
+Raw rows: 798
+
+KEY PREVALENCES
+------------------------------
+Discrimination experienced: 7.3% (95% CI [5.3%, 10.0%])
+Sexual harassment experienced: 1.7% (95% CI [0.8%, 3.3%])
+Corruption sometimes justified: 40.1% (95% CI [35.8%, 44.5%])
+Corruption definition: Bribery: 80.6% (95% CI [76.8%, 83.9%])
+Corruption definition: Abuse of power: 74.7% (95% CI [70.7%, 78.4%])
+Corruption definition: Nepotism: 61.4% (95% CI [56.9%, 65.6%])
+Corruption definition: Extortion: 55.9% (95% CI [51.5%, 60.3%])
+Corruption definition: Gift giving: 13.8% (95% CI [11.0%, 17.2%])
+
+GENERATED FIGURES
+------------------------------
+- prevalence: aisap/outputs/figures/fig_prevalence.pdf
+- corruption_definitions: aisap/outputs/figures/fig_corruption_definitions.pdf
+- gender_comparison: aisap/outputs/figures/fig_gender_comparison.pdf
+- age_distribution: aisap/outputs/figures/fig_age_distribution.pdf
+
+GENERATED TABLES
+------------------------------
+- sample_characteristics
+- prevalence
+- bivariate
+- corruption_definitions

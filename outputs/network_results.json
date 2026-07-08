@@ -1,0 +1,134 @@
+{
+  "n": 479,
+  "items": ["Bribery", "Abuse of power", "Nepotism", "Extortion", "Gift giving", "Justifies corruption"],
+  "centrality": [
+    {
+      "node": "Bribery",
+      "strength": 1,
+      "strength_raw": 0.885,
+      "degree": 4,
+      "expected_influence": 0.028,
+      "betweenness": 4
+    },
+    {
+      "node": "Nepotism",
+      "strength": 0.964,
+      "strength_raw": 0.853,
+      "degree": 5,
+      "expected_influence": 0.797,
+      "betweenness": 6
+    },
+    {
+      "node": "Extortion",
+      "strength": 0.799,
+      "strength_raw": 0.707,
+      "degree": 4,
+      "expected_influence": 0.707,
+      "betweenness": 0
+    },
+    {
+      "node": "Gift giving",
+      "strength": 0.729,
+      "strength_raw": 0.645,
+      "degree": 4,
+      "expected_influence": 0.478,
+      "betweenness": 0
+    },
+    {
+      "node": "Abuse of power",
+      "strength": 0.713,
+      "strength_raw": 0.631,
+      "degree": 4,
+      "expected_influence": 0.434,
+      "betweenness": 0
+    },
+    {
+      "node": "Justifies corruption",
+      "strength": 0.533,
+      "strength_raw": 0.472,
+      "degree": 3,
+      "expected_influence": -0.472,
+      "betweenness": 0
+    }
+  ],
+  "edges": [
+    {
+      "from": "Bribery",
+      "to": "Justifies corruption",
+      "weight": -0.429
+    },
+    {
+      "from": "Abuse of power",
+      "to": "Extortion",
+      "weight": 0.383
+    },
+    {
+      "from": "Nepotism",
+      "to": "Gift giving",
+      "weight": 0.279
+    },
+    {
+      "from": "Bribery",
+      "to": "Gift giving",
+      "weight": 0.207
+    },
+    {
+      "from": "Bribery",
+      "to": "Nepotism",
+      "weight": 0.198
+    },
+    {
+      "from": "Nepotism",
+      "to": "Extortion",
+      "weight": 0.197
+    },
+    {
+      "from": "Abuse of power",
+      "to": "Nepotism",
+      "weight": 0.15
+    },
+    {
+      "from": "Abuse of power",
+      "to": "Gift giving",
+      "weight": -0.083
+    },
+    {
+      "from": "Extortion",
+      "to": "Gift giving",
+      "weight": 0.076
+    },
+    {
+      "from": "Bribery",
+      "to": "Extortion",
+      "weight": 0.052
+    },
+    {
+      "from": "Nepotism",
+      "to": "Justifies corruption",
+      "weight": -0.028
+    },
+    {
+      "from": "Abuse of power",
+      "to": "Justifies corruption",
+      "weight": -0.015
+    }
+  ],
+  "n_edges": 12,
+  "max_edges": 15,
+  "density": 0.8,
+  "cs_coefficient": {
+    "expectedInfluence": 0.749,
+    "strength": 0.05
+  },
+  "edge_ci_exclude_zero": 0.333,
+  "strongest_negative_edge": [
+    {
+      "from": "Bribery",
+      "to": "Justifies corruption",
+      "weight": -0.429
+    }
+  ],
+  "ebic_tuning_gamma": 0.5,
+  "corMethod": "cor_auto (tetrachoric)",
+  "nBoots": 1000
+}
